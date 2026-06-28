@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <h2>Student Registration Form</h2>
+
+    <form onsubmit="return validateForm();">
+
+        <!-- Name -->
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" id="name" class="form-control" onkeyup="validateForm()">
+            <small id="nameError" class="text-danger"></small>
+        </div>
+
+        <!-- Surname -->
+        <div class="mb-3">
+            <label class="form-label">Surname</label>
+            <input type="text" id="surname" class="form-control" onkeyup="validateForm()">
+            <small id="surnameError" class="text-danger"></small>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" onkeyup="validateForm()">
+            <small id="emailError" class="text-danger"></small>
+        </div>
+
+        <!-- Mobile -->
+        <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <input type="text" id="mobile" class="form-control" onkeyup="validateForm()">
+            <small id="mobileError" class="text-danger"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+
+    </form>
+</div>
+
+<script>
+
+function validateForm() {
+
+    let valid = true;
+
+    // Name
+    if (document.getElementById("name").value.trim() === "") {
+        document.getElementById("nameError").innerHTML = "Name is required";
+        valid = false;
+    } else {
+        document.getElementById("nameError").innerHTML = "";
+    }
+
+    // Surname
+    if (document.getElementById("surname").value.trim() === "") {
+        document.getElementById("surnameError").innerHTML = "Surname is required";
+        valid = false;
+    } else {
+        document.getElementById("surnameError").innerHTML = "";
+    }
+
+    // Email
+    if (document.getElementById("email").value.trim() === "") {
+        document.getElementById("emailError").innerHTML = "Email is required";
+        valid = false;
+    } else {
+        document.getElementById("emailError").innerHTML = "";
+    }
+
+    // Mobile
+    if (document.getElementById("mobile").value.trim() === "") {
+        document.getElementById("mobileError").innerHTML = "Mobile number is required";
+        valid = false;
+    } else {
+        document.getElementById("mobileError").innerHTML = "";
+    }
+
+    return valid;
+}
+
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
